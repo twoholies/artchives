@@ -464,6 +464,8 @@ body.is-gallery .g-head > * { opacity: 1; animation: rise .8s var(--ease-out) .3
 
 .card {
   position: absolute; top: 0; left: 0; right: 0;
+  /* tall pictures: the window narrows so it hugs the picture (centered) */
+  width: min(100%, calc(82vh * var(--ratio, 16 / 10))); margin-inline: auto;
   background: var(--card);
   border: 1px solid var(--ink);
   transform-origin: 50% 0;
@@ -772,9 +774,40 @@ window.SITE = {
             description: "missing part after kesibukan menuju dream fest",
             link: "",
             ratio: "auto",
+            fit: "contain",   // show each picture whole, never cropped
             images: [
-              "exclusive/cafe-post-1.jpg",
-              "exclusive/cafe-post-2.jpg",
+              "exclusive/1.jpg",
+              "exclusive/2.jpg",
+              "exclusive/3.jpg",
+              "exclusive/4.jpg",
+              "exclusive/5.jpg",
+              "exclusive/6.jpg",
+              "exclusive/7.jpg",
+              "exclusive/8.jpg",
+              "exclusive/9.jpg",
+              "exclusive/10.jpg",
+              "exclusive/11.jpg",
+              "exclusive/12.jpg",
+              "exclusive/13.jpg",
+              "exclusive/14.jpg",
+              "exclusive/15.jpg",
+              "exclusive/16.jpg",
+              "exclusive/17.jpg",
+              "exclusive/18.jpg",
+              "exclusive/19.jpg",
+              "exclusive/20.jpg",
+              "exclusive/21.jpg",
+              "exclusive/22.jpg",
+              "exclusive/23.jpg",
+              "exclusive/24.jpg",
+              "exclusive/25.jpg",
+              "exclusive/26.jpg",
+              "exclusive/27.jpg",
+              "exclusive/28.jpg",
+              "exclusive/29.jpg",
+              "exclusive/30.jpg",
+              "exclusive/31.jpg",
+              "exclusive/32.jpg",
             ],
           },
           {
