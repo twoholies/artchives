@@ -252,7 +252,7 @@ The site uses three of your own fonts. The files live in the **`scribbles`** fol
 
 | Role | Used for | Font | Set near the top of `index.html` |
 |---|---|---|---|
-| `--script` | Brand name, curly part of titles, name on Get in touch | **Roffelia** (your file) | `--script` |
+| `--script` | Brand name, curly part of titles, logo, name on Get in touch, plus the "let's make something together" line and the two side notes | **Saint-Andrew's Queen** (your file). Roffelia is still included: to switch back, put `"Roffelia"` first in `--script`. | `--script` |
 | `--sans` | Small texts, buttons, labels, descriptions | **Champagne & Limousines** (your files: regular, italic, bold, bold italic) | `--sans` |
 | `--serif` | Folder names, folder page titles, big titles | **Cardinal** (your file). For fancier capitals, change `cardinal.woff2` to `cardinal-alternate.woff2` in its `@font-face` line. | `--serif` |
 
@@ -275,7 +275,7 @@ Champagne & Limousines' regular weight is very thin, so most text uses its **bol
 1. Pick one on [fonts.google.com](https://fonts.google.com), click **Get font → Get embed code**, and paste its `<link>` lines into `index.html` just above the `<style>` line.
 2. Put its name first in `--script`, `--serif` or `--sans`.
 
-**License:** check that each font allows web use. Champagne & Limousines' license says it is free for personal use and asks for a donation to the designer for commercial use and web-embedding (see the readme that came with the font).
+**License:** check that each font allows web use. Saint-Andrew's Queen is free for personal use, which its readme says includes websites and blogs; a donation is asked only for commercial use (things that are sold). Champagne & Limousines' license says it is free for personal use and asks for a donation to the designer for commercial use and web-embedding (see the readme that came with the font).
 
 ## 🔗 Links to each page
 
