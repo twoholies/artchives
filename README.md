@@ -243,15 +243,34 @@ contact: {
 
 ## 🔤 Fonts
 
-Fonts aren't in `config.js`. To change them:
-1. Pick fonts on [fonts.google.com](https://fonts.google.com) and copy their `<link>` code.
-2. In `index.html`, replace the line that starts with `<link href="https://fonts.googleapis.com/css2?...`.
-3. At the top of `css/style.css`, change these lines to your font names:
-   - `--script`: the curly font (brand name, titles)
-   - `--serif`: the elegant font (folder names, page titles)
-   - `--sans`: the clean font (small texts, buttons)
+The site uses three of your own fonts. The files live in the **`fonts`** folder, so the site needs no font service:
 
----
+| Role | Used for | Font | Set in `css/style.css` |
+|---|---|---|---|
+| `--script` | Brand name, curly part of titles, name on Get in touch | **Roffelia** (your file) | `--script` |
+| `--sans` | Small texts, buttons, labels, descriptions | **Champagne & Limousines** (your files: regular, italic, bold, bold italic) | `--sans` |
+| `--serif` | Folder names, folder page titles, big titles | **Cardinal** (your file). For fancier capitals, change `cardinal.woff2` to `cardinal-alternate.woff2` in its `@font-face` line. | `--serif` |
+
+Champagne & Limousines' regular weight is very thin, so most text uses its **bold**, and the regular is kept for the large "Brand" word. To change this, edit `font-weight: 700;` near the top of `css/style.css` (in `body { ... }`); `400` uses the thin regular everywhere.
+
+### Swap in another font file of your own
+1. Upload the file (`.woff2` is best; `.ttf` and `.otf` work too) into the **`fonts`** folder.
+2. At the top of `css/style.css`, under "YOUR OWN FONTS", add a block (or edit an existing one):
+   ```css
+   @font-face { font-family: "My Font"; src: url("../fonts/my-font.ttf"); font-weight: 400; font-style: normal; font-display: swap; }
+   ```
+   For separate bold or italic files, add one block each with the same `font-family` and `font-weight: 700;` or `font-style: italic;`.
+3. Put the name first in `--script`, `--serif` or `--sans` (near the top of `css/style.css`):
+   ```css
+   --script: "My Font", "Pinyon Script", cursive;
+   ```
+4. Optional: in `index.html`, the two `<link rel="preload" href="fonts/...">` lines make the fonts load faster. Change the file names there too, or delete those lines.
+
+### Use a Google font instead
+1. Pick one on [fonts.google.com](https://fonts.google.com), click **Get font → Get embed code**, and paste its `<link>` lines into `index.html` just above `<link rel="stylesheet" href="css/style.css">`.
+2. Put its name first in `--script`, `--serif` or `--sans`.
+
+**License:** check that each font allows web use. Champagne & Limousines' license says it is free for personal use and asks for a donation to the designer for commercial use and web-embedding (see the readme that came with the font).
 
 ## 🔗 Links to each page
 
@@ -274,7 +293,7 @@ If you reorder your folders, their numbers change too.
    - Name it `yourusername.github.io` for the address `https://yourusername.github.io`,
      or any name (e.g. `portfolio`) for `https://yourusername.github.io/portfolio`.
    - Set it to **Public**, then **Create repository**.
-2. On the new repo page, click **uploading an existing file**. Drag in **everything inside this folder** (`index.html`, `css`, `js`, `images`, `.nojekyll`, `README.md`), then **Commit changes**.
+2. On the new repo page, click **uploading an existing file**. Drag in **everything inside this folder** (`index.html`, `css`, `js`, `images`, `fonts`, `.nojekyll`, `README.md`), then **Commit changes**.
 3. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then **Save**.
 4. Wait 1–2 minutes and refresh the page. Your site link appears at the top. 🎉
 
@@ -283,7 +302,7 @@ If you reorder your folders, their numbers change too.
 - New pictures: open the `images` folder, then **Add file → Upload files**.
 - The site updates in about a minute. If you don't see the change, refresh with **Ctrl + Shift + R** (Windows) or **Cmd + Shift + R** (Mac).
 
-**Single-file version (`index.html` only):** its sample pictures are built in, and its settings are in the `window.SITE = { ... }` block. Press Ctrl/Cmd + F and search for `window.SITE` to find it. It can still use new pictures: upload an `images` folder next to it and write `"images/your-file.jpg"` in that block, as described above. The folder version is easier to keep updating.
+**Single-file version (`index.html` only):** its sample pictures and your fonts are built in, and its settings are in the `window.SITE = { ... }` block. Press Ctrl/Cmd + F and search for `window.SITE` to find it. It can still use new pictures: upload an `images` folder next to it and write `"images/your-file.jpg"` in that block, as described above. The folder version is easier to keep updating.
 
 ---
 
