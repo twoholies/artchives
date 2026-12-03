@@ -248,15 +248,16 @@ contact: {
 
 ## 🔤 Fonts
 
-The site uses three of your own fonts. The files live in the **`scribbles`** folder, so the site needs no font service:
+The site uses four of your own fonts. The files live in the **`scribbles`** folder, so the site needs no font service:
 
 | Role | Used for | Font | Set near the top of `index.html` |
 |---|---|---|---|
 | `--script` | Brand name, curly part of titles, logo, name on Get in touch, plus the "let's make something together" line and the two side notes | **Saint-Andrew's Queen** (your file). Roffelia is still included: to switch back, put `"Roffelia"` first in `--script`. | `--script` |
 | `--sans` | Small texts, buttons, labels, descriptions | **Champagne & Limousines** (your files: regular, italic, bold, bold italic) | `--sans` |
-| `--serif` | Folder names, folder page titles, big titles | **Cardinal** (your file). For fancier capitals, change `cardinal.woff2` to `cardinal-alternate.woff2` in its `@font-face` line. | `--serif` |
+| `--display` | "holies" (the bold part of your brand name, on the envelope and Get in touch), folder names, folder page titles | **Storybook** (your file) | `--display` |
+| `--serif` | The big title on the folders page ("artchives") | **Cardinal** (your file). For fancier capitals, change `cardinal.woff2` to `cardinal-alternate.woff2` in its `@font-face` line. | `--serif` |
 
-Champagne & Limousines' regular weight is very thin, so most text uses its **bold**, and the regular is kept for the large "Brand" word. To change this, edit `font-weight: 700;` near the top of `index.html` (in `body { ... }`); `400` uses the thin regular everywhere.
+Champagne & Limousines' regular weight is very thin, so most text uses its **bold**. To change this, edit `font-weight: 700;` near the top of `index.html` (in `body { ... }`); `400` uses the thin regular everywhere.
 
 ### Swap in another font file of your own
 1. Upload the file (`.woff2` is best; `.ttf` and `.otf` work too) into the **`scribbles`** folder.

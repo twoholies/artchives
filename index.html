@@ -6,6 +6,7 @@
   <title>Portfolio</title>
   <link rel="preload" href="scribbles/saint-andrews-queen.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="scribbles/champagne-limousines-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="scribbles/storybook.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="scribbles/cardinal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
 /* =======================================================================
@@ -13,6 +14,7 @@
    To swap one: upload the new file to "scribbles", change its url() below,
    or add a new @font-face block and use its name in --script/--serif/--sans.
    ======================================================================= */
+@font-face { font-family: "Storybook"; src: url("scribbles/storybook.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Saint Andrews Queen"; src: url("scribbles/saint-andrews-queen.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 /* Roffelia is kept below: to switch back, put "Roffelia" first in --script */
 @font-face { font-family: "Roffelia"; src: url("scribbles/roffelia.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -42,6 +44,7 @@
   --script: "Saint Andrews Queen", "Roffelia", "Snell Roundhand", cursive;
   --serif: "Cardinal", Georgia, serif;
   --sans: "Champagne Limousines", system-ui, -apple-system, sans-serif;
+  --display: "Storybook", "Cardinal", Georgia, serif;   /* bold retro font: "holies", folder names, folder page titles */
 
   --flap-h: 40vh;
   --seal: clamp(130px, 28vmin, 240px);
@@ -218,7 +221,7 @@ main > section { position: absolute; inset: 0; }
   white-space: nowrap;
 }
 .brand-script { font-family: var(--script); font-size: 1.45em; margin-right: .28em; }
-.brand-sans { font-family: var(--sans); font-weight: 400; letter-spacing: -.01em; }
+.brand-sans { font-family: var(--display); font-weight: 400; font-size: .78em; letter-spacing: .01em; }
 
 .cover-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 2.6vh; }
 
@@ -381,7 +384,7 @@ body.is-open .cover-body, body.is-open .cover-top { transition-delay: 0s; }
   pointer-events: none;
 }
 .folder.active .folder-caption { opacity: 1; transform: none; transition-delay: .35s; }
-.fc-title { font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 2vw, 30px); line-height: 1.05; }
+.fc-title { font-family: var(--display); font-weight: 400; letter-spacing: .01em; font-size: clamp(20px, 2vw, 30px); line-height: 1.05; }
 .fc-open { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
 .work-hint {
   grid-column: 1 / -1; margin: 0; text-align: center;
@@ -427,8 +430,8 @@ body.is-gallery .gallery {
 }
 .g-tab:empty { display: none; }
 .g-title {
-  margin: 0; font-family: var(--serif); font-weight: 400;
-  font-size: clamp(44px, 8vw, 110px); line-height: .95;
+  margin: 0; font-family: var(--display); font-weight: 400;
+  font-size: clamp(38px, 5.6vw, 80px); line-height: 1.02;
 }
 .g-desc { max-width: 56ch; margin: 2.2vh auto 0; font-size: 15px; line-height: 1.6; }
 .g-hint {
@@ -611,6 +614,8 @@ body.is-contact .contact {
   font-family: var(--script); font-weight: 400;
   font-size: clamp(50px, min(9vw, 12vh), 124px); line-height: 1.05;
 }
+.contact-name .cn-sans { font-family: var(--display); font-size: .6em; letter-spacing: .01em; -webkit-text-stroke: 0; }
+.contact-name .cn-script { margin-right: .2em; }
 .contact-links {
   list-style: none; margin: 3vh 0 0; padding: 0;
   display: flex; flex-wrap: wrap; justify-content: center; gap: 14px clamp(22px, 4vw, 48px);
@@ -1222,8 +1227,17 @@ window.ASSETS = {
     const photo = $("#contactPhoto");
     if (C.photo) photo.setAttribute("href", src(C.photo));
     if (C.photoStyle === "original") { photo.removeAttribute("filter"); $(".frame").classList.add("original"); }
-    const brandName = [S.brand && S.brand.script, S.brand && S.brand.sans].filter(Boolean).join(" ");
-    $("#contactName").textContent = C.name || brandName;
+    const cn = $("#contactName");
+    if (C.name) cn.textContent = C.name;
+    else {
+      // brand name in two styles, like on the envelope
+      [["cn-script", S.brand && S.brand.script], ["cn-sans", S.brand && S.brand.sans]].forEach(([cls, t]) => {
+        if (!t) return;
+        const sp = document.createElement("span");
+        sp.className = cls; sp.textContent = t;
+        cn.appendChild(sp);
+      });
+    }
     const list = $("#contactLinks");
     (C.links || []).forEach((l) => {
       if (!l || (!l.text && !l.label)) return;
