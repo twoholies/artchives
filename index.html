@@ -4,10 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="preload" href="scribbles/roffelia.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="scribbles/champagne-limousines-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="scribbles/cardinal.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+/* =======================================================================
+   YOUR OWN FONTS (files are in the "scribbles" folder)
+   To swap one: upload the new file to "scribbles", change its url() below,
+   or add a new @font-face block and use its name in --script/--serif/--sans.
+   ======================================================================= */
+@font-face { font-family: "Roffelia"; src: url("scribbles/roffelia.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cardinal"; src: url("scribbles/cardinal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+/* Fancier capitals: change cardinal.woff2 above to cardinal-alternate.woff2 */
+@font-face { font-family: "Champagne Limousines"; src: url("scribbles/champagne-limousines.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Champagne Limousines"; src: url("scribbles/champagne-limousines-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Champagne Limousines"; src: url("scribbles/champagne-limousines-bold.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Champagne Limousines"; src: url("scribbles/champagne-limousines-bold-italic.woff2") format("woff2"); font-weight: 600 700; font-style: italic; font-display: swap; }
+
 /* Colors are set in js/config.js — these are only fallbacks. */
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -24,9 +37,9 @@
   --contact-bg: #8F3C45;
   --paper: #F6EDE8;
 
-  --script: "Pinyon Script", "Snell Roundhand", cursive;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --script: "Roffelia", "Pinyon Script", "Snell Roundhand", cursive;
+  --serif: "Cardinal", Georgia, serif;
+  --sans: "Champagne Limousines", system-ui, -apple-system, sans-serif;
 
   --flap-h: 40vh;
   --seal: clamp(130px, 28vmin, 240px);
@@ -43,6 +56,8 @@ body {
   font-family: var(--sans);
   background: var(--pink);
   color: var(--ink);
+  font-synthesis: none;   /* never fake bold/italic: show the real font */
+  font-weight: 700;   /* Champagne & Limousines' regular is very thin, so text uses its bold */
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -197,8 +212,8 @@ main > section { position: absolute; inset: 0; }
   line-height: 1.05;
   white-space: nowrap;
 }
-.brand-script { font-family: var(--script); font-size: 1.12em; margin-right: .04em; }
-.brand-sans { font-family: var(--sans); font-weight: 500; letter-spacing: -.055em; }
+.brand-script { font-family: var(--script); font-size: 1.12em; margin-right: .2em; }
+.brand-sans { font-family: var(--sans); font-weight: 400; letter-spacing: -.01em; }
 
 .cover-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 2.6vh; }
 
@@ -232,7 +247,7 @@ main > section { position: absolute; inset: 0; }
 
 .intro {
   max-width: 600px; margin: 4vh auto 0;
-  font-size: clamp(12px, 1.35vw, 14px); line-height: 1.6;
+  font-size: clamp(13px, 1.35vw, 15px); line-height: 1.6;
   color: var(--gold);
 }
 .cover-foot { margin: 3vh 0 0; font-weight: 600; font-size: 14px; letter-spacing: .03em; }
@@ -278,7 +293,7 @@ body.is-open .cover-body, body.is-open .cover-top { transition-delay: 0s; }
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--ink);
 }
-.work-logo { font-family: var(--script); font-size: clamp(24px, 2.6vw, 36px); line-height: 1; }
+.work-logo { font-family: var(--script); font-weight: 400; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.25; padding-top: .1em; }
 .back-btn {
   border: 1px solid currentColor; background: transparent;
   border-radius: 999px; padding: .6em 1.2em;
@@ -361,7 +376,7 @@ body.is-open .cover-body, body.is-open .cover-top { transition-delay: 0s; }
   pointer-events: none;
 }
 .folder.active .folder-caption { opacity: 1; transform: none; transition-delay: .35s; }
-.fc-title { font-family: var(--serif); font-size: clamp(20px, 2vw, 30px); line-height: 1.05; }
+.fc-title { font-family: var(--serif); font-weight: 400; font-size: clamp(20px, 2vw, 30px); line-height: 1.05; }
 .fc-open { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
 .work-hint {
   grid-column: 1 / -1; margin: 0; text-align: center;
@@ -455,7 +470,7 @@ body.is-gallery .g-head > * { opacity: 1; animation: rise .8s var(--ease-out) .3
   display: grid; grid-template-columns: 34px 1fr 54px; align-items: center;
   height: 30px;
   border-bottom: 1px solid var(--ink);
-  font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
   text-align: center; user-select: none;
   cursor: pointer;
 }
@@ -520,7 +535,7 @@ body.is-gallery .g-head > * { opacity: 1; animation: rise .8s var(--ease-out) .3
   border-top: 1px solid var(--ink);
 }
 .slot.open .card-info { display: grid; animation: rise .6s var(--ease-out) .25s backwards; }
-.card-tag { grid-column: 1; justify-self: start; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.card-tag { grid-column: 1; justify-self: start; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
 .card-desc { grid-column: 1; margin: 0; font-size: 15px; line-height: 1.6; max-width: 60ch; }
 .card-link { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 .btn-dark { border-color: var(--ink); color: var(--ink); }
@@ -572,7 +587,7 @@ body.is-contact .contact {
 }
 .contact-top {
   margin: 0 0 3.5vh;
-  font-weight: 500; font-size: clamp(18px, 2.3vw, 28px); letter-spacing: -.045em;
+  font-weight: 700; font-size: clamp(18px, 2.3vw, 28px); letter-spacing: 0;
 }
 .contact-mid {
   width: min(1100px, 100%);
@@ -745,8 +760,8 @@ window.SITE = {
             link: "",
             ratio: "auto",
             images: [
-              "images/cafe-post-1.jpg",
-              "images/cafe-post-2.jpg",
+              "exclusive/cafe-post-1.jpg",
+              "exclusive/cafe-post-2.jpg",
             ],
           },
           {
@@ -756,8 +771,8 @@ window.SITE = {
             link: "",
             ratio: "auto",
             images: [
-              "images/cafe-post-1.jpg",
-              "images/cafe-post-2.jpg",
+              "exclusive/cafe-post-1.jpg",
+              "exclusive/cafe-post-2.jpg",
             ],
           },
         ],
@@ -775,8 +790,8 @@ window.SITE = {
             link: "",
             ratio: "auto",
             images: [
-              "images/cafe-post-1.jpg",
-              "images/cafe-post-2.jpg",
+              "exclusive/cafe-post-1.jpg",
+              "exclusive/cafe-post-2.jpg",
             ],
           },
           {
