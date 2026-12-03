@@ -481,7 +481,7 @@ body.is-gallery .g-head > * { opacity: 1; animation: rise .8s var(--ease-out) .3
 .slot.open .card { transform: none; cursor: default; box-shadow: 0 30px 60px -30px rgba(40, 10, 15, .5); }
 
 .card-bar {
-  display: grid; grid-template-columns: 34px 1fr 54px; align-items: center;
+  display: grid; grid-template-columns: 34px 1fr minmax(54px, auto); align-items: center;
   height: 30px;
   border-bottom: 1px solid var(--ink);
   font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
@@ -496,7 +496,7 @@ body.is-gallery .g-head > * { opacity: 1; animation: rise .8s var(--ease-out) .3
 }
 .slot.open .card-x { transform: none; }               /* "×" when open */
 .card-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.card-count { justify-self: end; margin-right: 10px; font-variant-numeric: tabular-nums; opacity: .6; letter-spacing: .04em; }
+.card-count { justify-self: end; margin-right: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; opacity: .6; letter-spacing: .04em; }
 .card-bar:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 .card-media {
@@ -541,6 +541,7 @@ body.is-gallery .g-head > * { opacity: 1; animation: rise .8s var(--ease-out) .3
 }
 .dots button[aria-current="true"] { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
 .single .nav, .single .dots, .single .card-count { display: none; }
+.many .dots { display: none; }
 
 .card-info {
   display: none;
@@ -667,7 +668,7 @@ body.is-contact .frame { opacity: 1; transform: none; transition: opacity 1s eas
 
   /* folder page */
   .stack { --peek: 104px; --tilt: -20deg; width: calc(100vw - 24px); }
-  .card-bar { height: 28px; font-size: 10px; grid-template-columns: 30px 1fr 46px; }
+  .card-bar { height: 28px; font-size: 10px; grid-template-columns: 30px 1fr minmax(46px, auto); }
   .nav { width: 36px; height: 36px; font-size: 15px; }
   .nav.prev { left: 8px; } .nav.next { right: 8px; }
   .card-info { grid-template-columns: 1fr; padding: 14px 14px 16px; }
@@ -766,7 +767,7 @@ window.SITE = {
         tab: "Forever Home",
         title: "Jace & Damian's pages",
         description: "Only contains #JaceDamian missing panels",
-        cover: "",
+        cover: "exclusive/cover-1.jpg",   // replace with your own picture (same name = no edit needed)
         projects: [
           {
             title: "we can leave it here",
@@ -816,9 +817,116 @@ window.SITE = {
             description: "missing part after kesibukan menuju dream fest",
             link: "",
             ratio: "auto",
+            fit: "contain",   // show each picture whole, never cropped
             images: [
-              "exclusive/cafe-post-1.jpg",
-              "exclusive/cafe-post-2.jpg",
+              "exclusive/sidal (1).jpg",
+              "exclusive/sidal (2).jpg",
+              "exclusive/sidal (3).jpg",
+              "exclusive/sidal (4).jpg",
+              "exclusive/sidal (5).jpg",
+              "exclusive/sidal (6).jpg",
+              "exclusive/sidal (7).jpg",
+              "exclusive/sidal (8).jpg",
+              "exclusive/sidal (9).jpg",
+              "exclusive/sidal (10).jpg",
+              "exclusive/sidal (11).jpg",
+              "exclusive/sidal (12).jpg",
+              "exclusive/sidal (13).jpg",
+              "exclusive/sidal (14).jpg",
+              "exclusive/sidal (15).jpg",
+              "exclusive/sidal (16).jpg",
+              "exclusive/sidal (17).jpg",
+              "exclusive/sidal (18).jpg",
+              "exclusive/sidal (19).jpg",
+              "exclusive/sidal (20).jpg",
+              "exclusive/sidal (21).jpg",
+              "exclusive/sidal (22).jpg",
+              "exclusive/sidal (23).jpg",
+              "exclusive/sidal (24).jpg",
+              "exclusive/sidal (25).jpg",
+              "exclusive/sidal (26).jpg",
+              "exclusive/sidal (27).jpg",
+              "exclusive/sidal (28).jpg",
+              "exclusive/sidal (29).jpg",
+              "exclusive/sidal (30).jpg",
+              "exclusive/sidal (31).jpg",
+              "exclusive/sidal (32).jpg",
+              "exclusive/sidal (33).jpg",
+              "exclusive/sidal (34).jpg",
+              "exclusive/sidal (35).jpg",
+              "exclusive/sidal (36).jpg",
+              "exclusive/sidal (37).jpg",
+              "exclusive/sidal (38).jpg",
+              "exclusive/sidal (39).jpg",
+              "exclusive/sidal (40).jpg",
+              "exclusive/sidal (41).jpg",
+              "exclusive/sidal (42).jpg",
+              "exclusive/sidal (43).jpg",
+              "exclusive/sidal (44).jpg",
+              "exclusive/sidal (45).jpg",
+              "exclusive/sidal (46).jpg",
+              "exclusive/sidal (47).jpg",
+              "exclusive/sidal (48).jpg",
+              "exclusive/sidal (49).jpg",
+              "exclusive/sidal (50).jpg",
+              "exclusive/sidal (51).jpg",
+              "exclusive/sidal (52).jpg",
+              "exclusive/sidal (53).jpg",
+              "exclusive/sidal (54).jpg",
+              "exclusive/sidal (55).jpg",
+              "exclusive/sidal (56).jpg",
+              "exclusive/sidal (57).jpg",
+              "exclusive/sidal (58).jpg",
+              "exclusive/sidal (59).jpg",
+              "exclusive/sidal (60).jpg",
+              "exclusive/sidal (61).jpg",
+              "exclusive/sidal (62).jpg",
+              "exclusive/sidal (63).jpg",
+              "exclusive/sidal (64).jpg",
+              "exclusive/sidal (65).jpg",
+              "exclusive/sidal (66).jpg",
+              "exclusive/sidal (67).jpg",
+              "exclusive/sidal (68).jpg",
+              "exclusive/sidal (69).jpg",
+              "exclusive/sidal (70).jpg",
+              "exclusive/sidal (71).jpg",
+              "exclusive/sidal (72).jpg",
+              "exclusive/sidal (73).jpg",
+              "exclusive/sidal (74).jpg",
+              "exclusive/sidal (75).jpg",
+              "exclusive/sidal (76).jpg",
+              "exclusive/sidal (77).jpg",
+              "exclusive/sidal (78).jpg",
+              "exclusive/sidal (79).jpg",
+              "exclusive/sidal (80).jpg",
+              "exclusive/sidal (81).jpg",
+              "exclusive/sidal (82).jpg",
+              "exclusive/sidal (83).jpg",
+              "exclusive/sidal (84).jpg",
+              "exclusive/sidal (85).jpg",
+              "exclusive/sidal (86).jpg",
+              "exclusive/sidal (87).jpg",
+              "exclusive/sidal (88).jpg",
+              "exclusive/sidal (89).jpg",
+              "exclusive/sidal (90).jpg",
+              "exclusive/sidal (91).jpg",
+              "exclusive/sidal (92).jpg",
+              "exclusive/sidal (93).jpg",
+              "exclusive/sidal (94).jpg",
+              "exclusive/sidal (95).jpg",
+              "exclusive/sidal (96).jpg",
+              "exclusive/sidal (97).jpg",
+              "exclusive/sidal (98).jpg",
+              "exclusive/sidal (99).jpg",
+              "exclusive/sidal (100).jpg",
+              "exclusive/sidal (101).jpg",
+              "exclusive/sidal (102).jpg",
+              "exclusive/sidal (103).jpg",
+              "exclusive/sidal (104).jpg",
+              "exclusive/sidal (105).jpg",
+              "exclusive/sidal (106).jpg",
+              "exclusive/sidal (107).jpg",
+              "exclusive/sidal (108).jpg",
             ],
           },
         ],
@@ -827,7 +935,7 @@ window.SITE = {
         tab: "Heaven On Earth",
         title: "Hesa and Isaac's pages",
         description: "Only contains #EsaIsa missing panels",
-        cover: "",
+        cover: "exclusive/cover-2.jpg",   // replace with your own picture (same name = no edit needed)
         projects: [
           {
             title: "Few Tweets",
@@ -858,7 +966,7 @@ window.SITE = {
         tab: "Bad Idea",
         title: "Milo & Ken's pages",
         description: "Identities, packaging and everything in between.",
-        cover: "",
+        cover: "exclusive/cover-3.jpg",   // replace with your own picture (same name = no edit needed)
         projects: [
           {
             title: "Packaging",
@@ -890,7 +998,7 @@ window.SITE = {
         tab: "for female founders",
         title: "Editorial",
         description: "Guides, layouts and long reads.",
-        cover: "",
+        cover: "exclusive/cover-4.jpg",   // replace with your own picture (same name = no edit needed)
         projects: [
           {
             title: "Strategy Guide",
@@ -922,7 +1030,7 @@ window.SITE = {
         tab: "created by me",
         title: "Personal",
         description: "Sketches and experiments of my own.",
-        cover: "",
+        cover: "exclusive/cover-5.jpg",   // replace with your own picture (same name = no edit needed)
         projects: [
           {
             title: "Sketchbook",
@@ -1399,6 +1507,7 @@ window.ASSETS = {
 
     const n = p.images.length;
     if (n <= 1) card.classList.add("single");
+    if (n > 12) card.classList.add("many");   // lots of pictures: the counter replaces the dots
     p.images.forEach((s, k) => {
       const fig = document.createElement("figure");
       fig.className = "slide";
@@ -1427,7 +1536,8 @@ window.ASSETS = {
     });
 
     const cur = () => (track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0);
-    const go = (k) => track.scrollTo({ left: ((k + n) % n) * track.clientWidth, behavior: "smooth" });
+    // next/previous slide smoothly; a wrap-around (last → first) jumps straight there
+    const go = (k) => { const t = (k + n) % n; track.scrollTo({ left: t * track.clientWidth, behavior: Math.abs(t - cur()) > 1 ? "auto" : "smooth" }); };
     const update = () => {
       const c = Math.min(cur(), n - 1);
       count.textContent = (c + 1) + " / " + n;
